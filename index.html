@@ -5700,7 +5700,7 @@ async function rebuildStage(){if(recovering)return;recovering=true;const version
     Nu();yi=T3(On,td,E3,()=>{});On.dataset.render='webgl';
     td.addEventListener('webglcontextlost',event=>{event.preventDefault();if(version===stageVersion)scheduleStageRecovery('webglcontextlost')});
     td.addEventListener('webglcontextrestored',()=>{if(version===stageVersion&&!Ro)scheduleStageRecovery('webglcontextrestored')});
-    await Promise.race([Um(),new Promise((_,reject)=>setTimeout(()=>reject(Error('GPU warmup timeout')),12000))]);
+    if(id){yi.render(0,Hm(0),0,0);await nd()}else await Um();
     if(version!==stageVersion||yi.gl.isContextLost())throw Error('WebGL context lost during warmup');
     Nu();Ro=true;recovering=false;if(Si){On.dataset.phase='running';zu();Po();pd()}else{On.dataset.phase='ready';Co.disabled=false}
   }catch(error){recovering=false;if(version!==stageVersion)return;console.warn('3D 初始化失败',error);if(version<4){setTimeout(rebuildStage,500*version)}else stageProblem(error)}
